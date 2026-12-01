@@ -34,10 +34,10 @@ export const ProjectsSection = () => {
               <span>03 // SELECTED WORK</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-text-primary mb-3">
-              Flagship engineering & production software.
+              Engineering solutions for real-world challenges
             </h2>
             <p className="text-text-secondary text-sm sm:text-base leading-relaxed">
-              Real-world systems engineered across financial analytics, healthcare telemedicine, and material inventory management.
+              Selected projects spanning financial intelligence, digital healthcare, and enterprise systems built with a focus on practical utility, robust architecture and meaningful impact.
             </p>
           </div>
 
@@ -59,9 +59,6 @@ export const ProjectsSection = () => {
           <div className="flex items-center gap-1.5 min-w-max bg-surface-1/90 border border-stroke-muted p-1.5 rounded-xl shadow-ambient">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
-              const count = cat.id === 'all' 
-                ? projects.length 
-                : projects.filter((p) => p.filterCategories && p.filterCategories.includes(cat.id)).length;
 
               return (
                 <button
@@ -90,7 +87,7 @@ export const ProjectsSection = () => {
                         : 'bg-surface-2 text-text-muted'
                     }`}
                   >
-                    {count}
+                    
                   </span>
                 </button>
               );

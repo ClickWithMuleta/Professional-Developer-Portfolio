@@ -138,8 +138,8 @@ class Project(TimeStampedModel):
     """
     CATEGORY_CHOICES = [
         ('AI & Financial Tech', 'AI & Financial Tech'),
-        ('Healthcare & Telemedicine', 'Healthcare & Telemedicine'),
-        ('Enterprise & Inventory', 'Enterprise & Inventory'),
+        ('Healthcare & Digital Transformation', 'Healthcare & Digital Transformation'),
+        ('Enterprise Systems & Inventory Management', 'Enterprise Systems & Inventory Management'),
         ('Full-Stack Web', 'Full-Stack Web'),
         ('Machine Learning', 'Machine Learning'),
     ]

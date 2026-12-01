@@ -104,10 +104,10 @@ export const HeroSection = () => {
             {/* Engineer Name & Identification */}
             <motion.div variants={itemVariants} className="mb-3">
               <span className="font-mono text-xs sm:text-sm text-accent-electric uppercase tracking-wider font-semibold">
-                {profile.fullName || 'Muleta Sisay'}
+                { profile.fullName || 'Muleta Sisay'}
               </span>
               <p className="text-sm font-medium text-text-secondary mt-0.5">
-                {profile.title || 'Software Developer'} • ~2 Years Experience • BSc in Computer Science
+                {profile.title || 'Software Developer'} • <span className='text-accent-electric text-[20px] font-mono'>2+</span> Years Experience • BSc in Computer Science
               </p>
             </motion.div>
 
@@ -118,7 +118,7 @@ export const HeroSection = () => {
             >
               Building scalable software that turns complex ideas into{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-accent-electric to-emerald-300">
-                real-world solutions.
+                real-world solutions
               </span>
             </motion.h1>
 
@@ -127,8 +127,7 @@ export const HeroSection = () => {
               variants={itemVariants}
               className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-xl mb-8"
             >
-              Specializing in resilient Python & Django backend architectures, responsive modern React user interfaces, and intelligent machine learning integrations. I build production-grade web systems designed for performance, maintainability, and measurable impact.
-            </motion.p>
+              I develop robust backend systems with Python and Django, craft modern user interfaces with React and integrate machine learning to build intelligent practical software. I focus on creating reliable, maintainable applications that solve real problems and deliver meaningful value.            </motion.p>
 
             {/* Primary & Secondary Call to Actions + Social Links */}
             <motion.div
@@ -146,7 +145,7 @@ export const HeroSection = () => {
               </Button>
 
               <a
-                href={profile.resumeUrl || '/resume.pdf'}
+                href={profile.resumeUrl || '/My_Resume.pdf'}
                 download="Muleta_Sisay_Resume.pdf"
                 className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg border border-stroke-muted bg-surface-2 hover:bg-surface-3 text-text-primary hover:border-stroke-active text-base font-medium transition-all w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
@@ -165,7 +164,7 @@ export const HeroSection = () => {
                   size="md"
                 />
                 <IconButton
-                  href={profile.linkedinUrl || 'https://linkedin.com/in/muleta-sisay'}
+                  href={profile.linkedinUrl || 'https://linkedin.com/in/muletasisay'}
                   target="_blank"
                   ariaLabel="Muleta Sisay LinkedIn Profile"
                   icon={<Linkedin className="w-4 h-4" />}
@@ -185,7 +184,7 @@ export const HeroSection = () => {
                 <span>Core Engineering Stack</span>
               </p>
               <div className="flex flex-wrap gap-2">
-                {['Python', 'Django REST', 'React', 'PostgreSQL', 'LightGBM', 'C# / ASP.NET Core'].map((tech) => (
+                {['Python', 'Django', 'Django REST FrameWork', 'React', 'Tailwind CSS', 'PostgreSQL', 'Machine-Learning', 'C#', 'ASP.NET Core', 'Git', 'Github','Docker','Postman'].map((tech) => (
                   <Badge key={tech} variant="tech" size="sm">
                     {tech}
                   </Badge>
@@ -240,36 +239,36 @@ export const HeroSection = () => {
                 </div>
                 <div className="pl-4">
                   <span className="text-text-primary">degree</span> ={' '}
-                  <span className="text-emerald-400">"BSc Computer Science"</span>
+                  <span className="text-emerald-400">"BSc in Computer Science"</span>
                 </div>
                 <div className="pl-4">
                   <span className="text-text-primary">experience</span> ={' '}
                   <span className="text-amber-300">2.0</span>{' '}
-                  <span className="text-text-muted"># Years in production</span>
+                  <span className="text-text-muted"> Years in production</span>
                 </div>
                 <div className="pl-4">
                   <span className="text-text-primary">core_stack</span> = [
                 </div>
                 <div className="pl-8 text-emerald-400">
-                  "Django", "React", "PostgreSQL", "LightGBM"
+                  "Django Rest FrameWork", "React", "PostgreSQL", "Machine-Learning", "Git", "GitHub", "Docker"
                 </div>
                 <div className="pl-4">]</div>
                 <div className="my-2" />
                 <div className="pl-4">
                   <span className="text-rose-400">def</span>{' '}
-                  <span className="text-sky-400 font-semibold">flagship_projects</span>():
+                  <span className="text-sky-400 font-semibold">selected_projects</span>():
                 </div>
                 <div className="pl-8">
                   <span className="text-rose-400">return</span> {'{'}
                 </div>
                 <div className="pl-12 text-emerald-400">
-                  "cashflow": <span className="text-text-secondary">"Anomaly Detection & Forecast"</span>,
+                  "moibirr": <span className="text-text-secondary">"AI-Powered Personal Finance"</span>,
                 </div>
                 <div className="pl-12 text-emerald-400">
-                  "e_hospital": <span className="text-text-secondary">"Telemedicine & Doctors Portal"</span>,
+                  "ehospital": <span className="text-text-secondary">"Digital Health Care"</span>,
                 </div>
                 <div className="pl-12 text-emerald-400">
-                  "accessories": <span className="text-text-secondary">"Stock Reconciliation System"</span>
+                  "accessories": <span className="text-text-secondary">"Inventory Management System"</span>
                 </div>
                 <div className="pl-8">{'}'}</div>
               </div>
@@ -278,7 +277,7 @@ export const HeroSection = () => {
               <div className="px-4 py-2.5 bg-surface-2/60 border-t border-stroke-muted flex items-center justify-between text-[11px] font-mono">
                 <div className="flex items-center gap-2 text-text-secondary">
                   <CheckCircle2 className="w-3.5 h-3.5 text-accent-electric" />
-                  <span>Architecture: Clean & Decoupled</span>
+                  <span className="mx-5">Architecture: Clean & Decoupled</span>
                 </div>
                 <span className="text-accent-electric font-semibold">
                   API: 200 OK

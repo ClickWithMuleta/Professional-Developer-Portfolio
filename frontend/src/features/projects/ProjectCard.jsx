@@ -39,15 +39,6 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
             )}
           </div>
 
-          {/* Featured Pill Overlay */}
-          {isFeatured && (
-            <div className="absolute top-3 left-3 z-10">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-1/90 backdrop-blur-md border border-accent/40 text-[11px] font-mono font-semibold text-accent-electric shadow-ambient">
-                <Sparkles className="w-3 h-3 text-accent-electric" />
-                <span>Featured Flagship Project</span>
-              </span>
-            </div>
-          )}
         </div>
 
         {/* Content Body */}
@@ -131,7 +122,7 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
         </div>
 
         {/* Live Demo Action - Strictly rendered only when liveDemoUrl is valid */}
-        {project.liveDemoUrl ? (
+        {project.liveDemoUrl && (
           <a
             href={project.liveDemoUrl}
             target="_blank"
@@ -142,11 +133,7 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
             <span>Live Demo</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
-        ) : (
-          <span className="text-[11px] font-mono text-text-muted">
-            Internal / Academic Archive
-          </span>
-        )}
+        ) }
       </div>
     </article>
   );

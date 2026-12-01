@@ -84,17 +84,17 @@ export const SkillsSection = () => {
               <span>02 // TECHNICAL MATRIX</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-text-primary mb-3">
-              Technologies, architectures & specialized toolsets.
+              Technologies, tools & engineering expertise
             </h2>
             <p className="text-text-secondary text-sm sm:text-base leading-relaxed">
-              Organized by engineering discipline with real-world application context—free of arbitrary skill percentage bars.
+              A structured overview of the technologies, frameworks and tools I use to design, develop and deliver reliable software solutions organized by discipline and grounded in practical experience.
             </p>
           </div>
 
           {/* Quick Counter Badge */}
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-1 border border-stroke-muted text-xs font-mono text-text-secondary self-start md:self-end">
             <span className="w-2 h-2 rounded-full bg-accent-electric inline-block" />
-            <span>{skills.length} Production Technologies</span>
+            <span> Production Technologies</span>
           </div>
         </div>
 
@@ -218,7 +218,7 @@ export const SkillsSection = () => {
                 Integrated Full-Stack & Machine Learning Architecture
               </p>
               <p className="text-xs text-text-muted">
-                Python, Django REST, and PostgreSQL power the core backend, paired with React frontends and LightGBM models.
+                Python, Django REST Framework and PostgreSQL power the core backend, paired with React frontends and ML models.
               </p>
             </div>
           </div>

@@ -40,7 +40,7 @@ export const Navbar = () => {
   // Close mobile menu on resize to desktop
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 960) {
         setMobileMenuOpen(false);
       }
     };
@@ -98,29 +98,37 @@ export const Navbar = () => {
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo / Wordmark */}
-          <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, 'home')}
-            className="group flex items-center gap-2.5 text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1.5 transition-opacity hover:opacity-90"
-            aria-label="Muleta Sisay - Home"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-electric opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-electric" />
-            </span>
-            <div className="font-mono text-sm sm:text-base font-bold tracking-tight">
-              <span>MS</span>
-              <span className="text-accent-electric mx-1">/</span>
-              <span className="text-text-secondary group-hover:text-text-primary transition-colors">DEV.</span>
-            </div>
-          </a>
+        <div className="flex items-center justify-between gap-2">
+            {/* Personal Brand / Wordmark */}
+            <a
+              href="#home"
+              onClick={(e) => handleNavClick(e, "home")}
+              className="group shrink-0 whitespace-nowrap flex items-center gap-2.5 rounded-lg p-1.5
+                        text-text-primary transition-opacity hover:opacity-80
+                        focus-visible:outline-none focus-visible:ring-2
+                        focus-visible:ring-accent"
+              aria-label="Muleta Sisay - Home"
+            >
+              {/* Brand Accent */}
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-accent-electric"
+              />
+
+              {/* Wordmark */}
+              <span className="font-mono text-sm font-bold tracking-tight sm:text-base">
+                <span>Muleta Sisay</span>
+                <span className="mx-1 text-accent-electric">/</span>
+                <span className="text-text-secondary transition-colors group-hover:text-text-primary">
+                  DEV.
+                </span>
+              </span>
+            </a>
 
           {/* Desktop Navigation Links with Animated Active Indicator */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-1 bg-surface-1/80 border border-stroke-muted px-2 py-1.5 rounded-full backdrop-blur-sm shadow-sm"
+            className="hidden min-[960px]:flex shrink-0 items-center gap-1 bg-surface-1/80 border border-stroke-muted px-2 py-1.5 rounded-full backdrop-blur-sm shadow-sm"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -129,7 +137,7 @@ export const Navbar = () => {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
-                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`relative px-2.5 lg:px-3.5 py-1.5 text-xs font-medium whitespace-nowrap rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive
                       ? 'text-text-primary'
                       : 'text-text-secondary hover:text-text-primary'
@@ -150,7 +158,7 @@ export const Navbar = () => {
           </nav>
 
           {/* Desktop Right Controls (Theme, Resume, GitHub) */}
-          <div className="hidden md:flex items-center gap-2.5">
+          <div className="hidden min-[960px]:flex shrink-0 items-center gap-2 lg:gap-2.5">
             {/* Theme Toggle Button */}
             <IconButton
               ariaLabel={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
@@ -180,10 +188,10 @@ export const Navbar = () => {
             <a
               href={profile.resumeUrl || '/resume.pdf'}
               download="Muleta_Sisay_Resume.pdf"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stroke-muted bg-surface-2 hover:bg-surface-3 text-xs font-medium text-text-primary hover:border-stroke-active transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stroke-muted bg-surface-2 hover:bg-surface-3 text-xs font-medium whitespace-nowrap text-text-primary hover:border-stroke-active transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               aria-label="Download Muleta Sisay CV Resume"
             >
-              <FileDown className="w-3.5 h-3.5 text-accent-electric" />
+              <FileDown className="w-3.5 h-3.5 text-accent-electric shrink-0" />
               <span>Resume</span>
             </a>
 
@@ -191,15 +199,16 @@ export const Navbar = () => {
             <Button
               variant="primary"
               size="sm"
+              className="whitespace-nowrap shrink-0"
               onClick={(e) => handleNavClick(e, 'contact')}
               rightIcon={<ArrowUpRight className="w-3.5 h-3.5" />}
             >
-              Contact
+               Get in Touch
             </Button>
           </div>
 
           {/* Mobile Actions & Hamburger Trigger */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex min-[960px]:hidden items-center gap-2">
             {/* Mobile Theme Toggle */}
             <IconButton
               ariaLabel={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
@@ -234,7 +243,7 @@ export const Navbar = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 top-[60px] bg-canvas/80 backdrop-blur-sm -z-10 md:hidden"
+              className="fixed inset-0 top-[60px] bg-canvas/80 backdrop-blur-sm -z-10 min-[960px]:hidden"
               aria-hidden="true"
             />
 
@@ -244,7 +253,7 @@ export const Navbar = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="md:hidden bg-surface-1 border-b border-stroke-muted shadow-float mt-2 px-4 py-6"
+              className="min-[960px]:hidden bg-surface-1 border-b border-stroke-muted shadow-float mt-2 px-4 py-6"
             >
               <nav aria-label="Mobile Navigation" className="flex flex-col gap-1.5">
                 {NAV_ITEMS.map((item) => {

@@ -46,20 +46,26 @@ export const Footer = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-electric opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-electric" />
               </span>
-              <a
-                href="#home"
-                onClick={(e) => handleNavClick(e, 'home')}
-                className="font-mono text-base font-bold text-text-primary tracking-tight hover:opacity-90 transition-opacity"
-              >
-                MS <span className="text-accent-electric">/</span> DEV.
-              </a>
-              <Badge variant="accent" size="sm" className="ml-2">
-                Available for hire
-              </Badge>
+              {/* Footer Brand */}
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="#home"
+                  onClick={(e) => handleNavClick(e, 'home')}
+                  aria-label="Muleta Sisay - Back to home"
+                  className="font-mono text-base font-bold tracking-tight
+                            text-text-primary transition-opacity hover:opacity-80"
+                >
+                  MS <span className="text-accent-electric">/</span> DEV.
+                </a>
+
+                <Badge variant="accent" size="sm">
+                  Open to Opportunities
+                </Badge>
+              </div>
             </div>
 
             <p className="text-text-muted text-xs leading-relaxed max-w-sm">
-              Software Developer with a BSc in Computer Science, specializing in decoupled Django backends, reactive user interfaces, and applied machine learning models.
+              Software Developer with a BSc in Computer Science, building scalable web applications with Django and React and integrating machine learning to solve real-world problems.
             </p>
           </div>
 
@@ -125,19 +131,11 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Tier: Architectural Note & Dynamic Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
-          <div className="flex items-center gap-2 font-mono text-[11px]">
-            <Terminal className="w-3.5 h-3.5 text-accent-electric" />
-            <span>Built with React, Vite, Tailwind CSS & Django REST Framework</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <ApiStatusBar />
-            <p className="font-mono text-[11px]">
-              © {new Date().getFullYear()} Muleta Sisay. All rights reserved.
-            </p>
-          </div>
+        {/* Bottom Footer Bar */}
+        <div className="pt-8 flex items-center justify-center text-xs text-text-muted">
+          <p className="font-mono text-[11px] text-center">
+            © {new Date().getFullYear()} Muleta Sisay. All rights reserved.
+          </p>
         </div>
       </Container>
     </footer>

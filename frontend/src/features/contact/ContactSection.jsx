@@ -176,14 +176,13 @@ export const ContactSection = () => {
         <div className="max-w-2xl mb-12 sm:mb-16">
           <div className="flex items-center gap-2 text-accent-electric text-xs font-mono font-medium mb-3">
             <Mail className="w-3.5 h-3.5" />
-            <span>05 // INBOUND PORTAL</span>
+            <span>05 // LET'S CONNECT</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-text-primary mb-3">
-            Let's build something exceptional together.
+            Have an idea? Let's build something meaningful
           </h2>
           <p className="text-text-secondary text-sm sm:text-base leading-relaxed">
-            I am currently open to software development opportunities, full-stack projects, and technical collaborations. Whether you are a recruiter, engineering lead, or founder, my inbox is open.
-          </p>
+            I'm open to software development opportunities, freelance projects and technical collaborations. Whether you're a recruiter, engineering professional or founder looking to turn an idea into reality, I'd love to connect and explore how we can work together.          </p>
         </div>
 
         {/* 2-Column Responsive Layout */}
@@ -226,7 +225,7 @@ export const ContactSection = () => {
             {/* Social & Professional Links */}
             <div className="p-6 rounded-2xl bg-surface-1 border border-stroke-muted shadow-ambient space-y-4">
               <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider block">
-                DEVELOPER CHANNELS
+                My CHANNELS
               </span>
 
               <div className="space-y-3">
@@ -308,7 +307,7 @@ export const ContactSection = () => {
                       Message Successfully Sent
                     </h4>
                     <p className="text-xs text-text-secondary mt-1">
-                      Thank you for reaching out. I have received your message and will get back to you promptly.
+                      Thank you for getting in touch. Your message has been received and I'll get back to you as soon as possible. I look forward to connecting with you!
                     </p>
                   </div>
                 </div>
@@ -320,11 +319,8 @@ export const ContactSection = () => {
                   <AlertCircle className="w-5 h-5 text-status-error shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-sm font-semibold text-status-error">
-                      Unable to Send Message
+                      Unable to send message, Please try again later or contact direct inbox.
                     </h4>
-                    <p className="text-xs text-text-secondary mt-1">
-                      {errorMessage}
-                    </p>
                   </div>
                 </div>
               )}
@@ -365,7 +361,7 @@ export const ContactSection = () => {
                       aria-required="true"
                       aria-invalid={!!errors.name}
                       aria-describedby={errors.name ? 'name-error' : undefined}
-                      placeholder="e.g. Alex Johnson"
+                      placeholder="e.g. Bona Bekele"
                       className={`w-full px-3.5 py-2.5 rounded-lg bg-surface-2 border text-sm text-text-primary placeholder:text-text-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 ${
                         errors.name ? 'border-status-error' : 'border-stroke-muted hover:border-stroke-active'
                       }`}
@@ -395,7 +391,7 @@ export const ContactSection = () => {
                       aria-required="true"
                       aria-invalid={!!errors.email}
                       aria-describedby={errors.email ? 'email-error' : undefined}
-                      placeholder="e.g. alex@company.com"
+                      placeholder="e.g. boni@company.com"
                       className={`w-full px-3.5 py-2.5 rounded-lg bg-surface-2 border text-sm text-text-primary placeholder:text-text-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50 ${
                         errors.email ? 'border-status-error' : 'border-stroke-muted hover:border-stroke-active'
                       }`}

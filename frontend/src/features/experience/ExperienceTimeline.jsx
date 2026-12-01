@@ -43,17 +43,16 @@ export const ExperienceTimeline = () => {
               <span>04 // CAREER & EDUCATION</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-text-primary mb-3">
-              Professional milestones & academic foundation.
+              Professional experience & academic background
             </h2>
             <p className="text-text-secondary text-sm sm:text-base leading-relaxed">
-              A transparent chronicle of my software engineering track record, corporate internship project, and Computer Science degree.
+              A journey through my professional experience, engineering projects and academic foundation in Computer Science reflecting my growth as a software developer.
             </p>
           </div>
 
           {/* Experience Summary Badge */}
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-1 border border-stroke-muted text-xs font-mono text-text-secondary self-start md:self-end">
-            <span className="w-2 h-2 rounded-full bg-accent-electric inline-block" />
-            <span>~2 Years Total Software Development</span>
+            <span> <span className='text-accent-electric text-[20px] font-mono'>2+</span> Years Software Development Experience</span>
           </div>
         </div>
 
@@ -62,9 +61,6 @@ export const ExperienceTimeline = () => {
           <div className="flex items-center gap-1.5 min-w-max bg-surface-1/90 border border-stroke-muted p-1.5 rounded-xl shadow-ambient">
             {TIMELINE_FILTERS.map((tab) => {
               const isActive = activeFilter === tab.id;
-              const count = tab.id === 'all'
-                ? timeline.length
-                : timeline.filter((item) => item.type === tab.id).length;
 
               return (
                 <button
@@ -93,7 +89,7 @@ export const ExperienceTimeline = () => {
                         : 'bg-surface-2 text-text-muted'
                     }`}
                   >
-                    {count}
+                  
                   </span>
                 </button>
               );
@@ -194,7 +190,9 @@ export const ExperienceTimeline = () => {
                       <div className="mb-4 p-3 rounded-lg bg-surface-2/70 border border-stroke-muted flex items-center justify-between text-xs">
                         <div className="flex items-center gap-2">
                           <Terminal className="w-3.5 h-3.5 text-accent-electric" />
-                          <span className="font-mono text-text-muted">Flagship Project Focus:</span>
+                          <span className="font-mono text-text-muted">
+                            {isEducation ? 'Final-Year Capstone Project:' : 'Primary Engineering Focus:'}
+                          </span>
                           <span className="font-semibold text-text-primary">{item.projectFocus}</span>
                         </div>
                       </div>
@@ -203,7 +201,7 @@ export const ExperienceTimeline = () => {
                     {/* Responsibilities / Coursework Checklist */}
                     <div className="space-y-2 mb-5">
                       <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider block">
-                        {isEducation ? 'Curriculum & Major Capstone:' : 'Key Engineering Responsibilities:'}
+                        {isEducation ? 'Core Academic Disciplines:' : 'Key Engineering Responsibilities:'}
                       </span>
                       {item.responsibilities.map((resp, idx) => (
                         <div key={idx} className="flex items-start gap-2.5 text-xs text-text-secondary leading-relaxed">
@@ -214,7 +212,8 @@ export const ExperienceTimeline = () => {
                     </div>
 
                     {/* Associated Technologies / Disciplines */}
-                    <div className="pt-3 border-t border-stroke-muted/60 flex flex-wrap gap-1.5">
+                   <div className={`pt-3 ${!isEducation ? "border-t border-stroke-muted/60" : ""} flex flex-wrap gap-1.5`}
+>
                       {item.technologies.map((tech) => (
                         <Badge key={tech} variant="tech" size="sm">
                           {tech}
@@ -229,31 +228,6 @@ export const ExperienceTimeline = () => {
         </div>
         )}
 
-        {/* Education & Experience Bottom Callout */}
-        <div className="mt-14 p-5 sm:p-6 rounded-xl bg-surface-1/60 border border-stroke-muted flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center shrink-0 text-sky-400">
-              <GraduationCap className="w-4 h-4" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-text-primary">
-                Haramaya University Alumni — BSc in Computer Science
-              </p>
-              <p className="text-xs text-text-muted">
-                Rigorous training in algorithmic design, data structures, and production software methodologies.
-              </p>
-            </div>
-          </div>
-
-          <a
-            href="/resume.pdf"
-            download="Muleta_Sisay_Resume.pdf"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-accent-electric hover:text-accent font-medium transition-colors shrink-0"
-          >
-            <span>Download verified resume PDF</span>
-            <span>↓</span>
-          </a>
-        </div>
       </Container>
     </section>
   );

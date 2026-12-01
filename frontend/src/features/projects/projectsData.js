@@ -1,6 +1,6 @@
 export const PROJECT_CATEGORIES = [
   { id: 'all', label: 'All Projects' },
-  { id: 'featured', label: 'Featured Flagship' },
+  { id: 'featured', label: 'Featured Project' },
   { id: 'ml', label: 'AI & Machine Learning' },
   { id: 'fullstack', label: 'Full-Stack Systems' },
 ];

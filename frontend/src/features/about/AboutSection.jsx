@@ -50,12 +50,12 @@ export const AboutSection = () => {
     {
       icon: <Layers className="w-4 h-4 text-accent-electric" />,
       title: "Maintainable Architecture",
-      description: "Designing modular, decoupled codebases with clean APIs that remain easy to test, extend, and maintain over time."
+      description: "Designing modular, decoupled codebases with clean APIs that remain easy to test, extend and maintain over time."
     },
     {
       icon: <Wrench className="w-4 h-4 text-accent" />,
       title: "Practical Problem-Solving",
-      description: "Prioritizing pragmatic, real-world utility over vanity complexity—building software that genuinely works for users."
+      description: "Prioritizing practical value over unnecessary complexity, building reliable software that addresses real-world problems and genuinely serves users."
     },
     {
       icon: <Cpu className="w-4 h-4 text-accent-electric" />,
@@ -65,17 +65,17 @@ export const AboutSection = () => {
     {
       icon: <BookOpen className="w-4 h-4 text-accent" />,
       title: "Continuous Learning",
-      description: "Relentlessly expanding technical depth across languages, distributed architectures, database engines, and software paradigms."
+      description: "Relentlessly expanding technical depth across languages, distributed architectures, database engines and software paradigms."
     }
   ];
 
-  const focusAreas = [
-    "Full-Stack Web Systems (Django & React)",
-    "Robust RESTful API Design & Serialization",
-    "Relational Database Modeling (PostgreSQL, SQL)",
-    "Applied Machine Learning (Scikit-learn, LightGBM)",
-    "Performance Optimization & Clean Code Standards"
-  ];
+const focusAreas = [
+  "Full-Stack Web Applications (Django & React)",
+  "Scalable RESTful APIs & Backend Services",
+  "Relational Database Design & Data Modeling",
+  "Applied Machine Learning & Predictive Analytics",
+  "Performance Optimization & Maintainable Software Architecture"
+];
 
   return (
     <section
@@ -90,11 +90,8 @@ export const AboutSection = () => {
             <span>01 // ABOUT ME</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-text-primary mb-4">
-            Engineering software with analytical rigor and practical focus.
+            Engineering software with analytical rigor and practical focus
           </h2>
-          <p className="text-text-secondary text-sm sm:text-base leading-relaxed">
-            A software developer with a Computer Science foundation who bridges scalable backend systems, responsive user interfaces, and applied machine learning.
-          </p>
         </div>
 
         {/* Bento Grid Layout */}
@@ -173,13 +170,13 @@ export const AboutSection = () => {
                   </div>
                   <div>
                     <span className="text-[11px] font-mono text-accent uppercase tracking-wide">
-                      Academic Degree
+                      Academic Foundation
                     </span>
                     <h4 className="text-sm font-semibold text-text-primary mt-0.5">
                       BSc in Computer Science
                     </h4>
                     <p className="text-xs text-text-muted mt-1 leading-relaxed">
-                      Comprehensive foundations in data structures, algorithms, relational databases, systems programming, and software engineering.
+                      Strong academic foundation in data structures, algorithms, database systems, operating systems and software engineering.
                     </p>
                   </div>
                 </div>
@@ -191,13 +188,13 @@ export const AboutSection = () => {
                   </div>
                   <div>
                     <span className="text-[11px] font-mono text-accent uppercase tracking-wide">
-                      Practical Track Record
+                      Professional Experience
                     </span>
                     <h4 className="text-sm font-semibold text-text-primary mt-0.5">
-                      ~2 Years Development Experience
+                      2+ Years in Software Development
                     </h4>
                     <p className="text-xs text-text-muted mt-1 leading-relaxed">
-                      Hands-on engineering across production web applications, database schema design, and machine learning integrations.
+                      Hands-on engineering experience in web application development, backend architecture, database design, RESTful APIs and applied machine learning.
                     </p>
                   </div>
                 </div>
@@ -223,10 +220,6 @@ export const AboutSection = () => {
                 ))}
               </ul>
 
-              {/* Developer Mindset Snippet */}
-              <div className="mt-6 p-3.5 rounded-lg bg-surface-2/80 border border-stroke-muted font-mono text-[11px] text-text-secondary">
-                <span className="text-accent-electric font-semibold">// Philosophy:</span> "Build practical systems that solve real problems through clean architecture and continuous learning."
-              </div>
             </motion.div>
           </div>
         </motion.div>
