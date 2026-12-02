@@ -23,6 +23,20 @@ from .models import (
 )
 
 
+def _build_media_url(file_field, request):
+    """
+    Return an absolute URL for a FileField/ImageField.
+    External CDN URLs (e.g., Cloudinary) are returned directly; local /media/
+    paths are resolved against the incoming request host.
+    """
+    if not file_field:
+        return None
+    url = file_field.url
+    if url.startswith(('http://', 'https://')):
+        return url
+    return request.build_absolute_uri(url) if request else url
+
+
 # ---------------------------------------------------------------------------
 # Profile Serializers
 # ---------------------------------------------------------------------------
@@ -55,21 +69,11 @@ class ProfileSerializer(serializers.ModelSerializer):
 
     def get_avatar_url(self, obj):
         """Return absolute URL for the avatar image, or None if unset."""
-        if not obj.avatar:
-            return None
-        request = self.context.get('request')
-        if request:
-            return request.build_absolute_uri(obj.avatar.url)
-        return obj.avatar.url
+        return _build_media_url(obj.avatar, self.context.get('request'))
 
     def get_resume_url(self, obj):
         """Return absolute URL for the resume file, or None if unset."""
-        if not obj.resume:
-            return None
-        request = self.context.get('request')
-        if request:
-            return request.build_absolute_uri(obj.resume.url)
-        return obj.resume.url
+        return _build_media_url(obj.resume, self.context.get('request'))
 
 
 # ---------------------------------------------------------------------------
@@ -180,12 +184,7 @@ class ProjectListSerializer(serializers.ModelSerializer):
         return obj.get_highlights_list()
 
     def get_featured_image_url(self, obj):
-        if not obj.featured_image:
-            return None
-        request = self.context.get('request')
-        if request:
-            return request.build_absolute_uri(obj.featured_image.url)
-        return obj.featured_image.url
+        return _build_media_url(obj.featured_image, self.context.get('request'))
 
 
 class ProjectDetailSerializer(ProjectListSerializer):

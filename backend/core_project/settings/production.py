@@ -69,15 +69,18 @@ if DATABASES['default'].get('ENGINE', '').endswith('postgresql'):
     db_options.setdefault('connect_timeout', 10)
 
 # ---------------------------------------------------------------------------
-# Static & Media Files Storage (Django 5.1 STORAGES + WhiteNoise)
+# Static & Media Files Storage (Django 5.1 STORAGES + WhiteNoise + Cloudinary)
 # ---------------------------------------------------------------------------
-# Note: Render Free web services use an ephemeral local filesystem.
 # Static files are bundled at build time via `collectstatic` + WhiteNoise.
-# Dynamic uploads in MEDIA_ROOT do not persist across Render restarts/redeploys
-# unless backed by external object storage (e.g., Cloudflare R2 / Cloudinary).
+# Dynamic uploads in MEDIA_ROOT persist on Cloudinary CDN when configured
+# (set CLOUDINARY_URL or CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET in Render).
 STORAGES = {
     'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        'BACKEND': (
+            'apps.core.storage.CloudinaryMediaStorage'
+            if USE_CLOUDINARY
+            else 'django.core.files.storage.FileSystemStorage'
+        ),
     },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',

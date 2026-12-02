@@ -41,3 +41,7 @@ services:
         sync: false
       - key: CONTACT_NOTIFICATION_EMAIL
         sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: CLOUDINARY_MEDIA_FOLDER
+        value: muleta_portfolio

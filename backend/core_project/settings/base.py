@@ -100,6 +100,53 @@ STATICFILES_DIRS = []
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+# Cloudinary Media Storage (Persistent CDN for production deployments)
+CLOUDINARY_URL = env('CLOUDINARY_URL', default='').strip()
+CLOUDINARY_CLOUD_NAME = env('CLOUDINARY_CLOUD_NAME', default='').strip()
+CLOUDINARY_API_KEY = env('CLOUDINARY_API_KEY', default='').strip()
+CLOUDINARY_API_SECRET = env('CLOUDINARY_API_SECRET', default='').strip()
+CLOUDINARY_MEDIA_FOLDER = env('CLOUDINARY_MEDIA_FOLDER', default='muleta_portfolio').strip('/')
+
+HAS_CLOUDINARY_CREDENTIALS = bool(
+    CLOUDINARY_URL
+    or (CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET)
+)
+USE_CLOUDINARY = env.bool('USE_CLOUDINARY', default=HAS_CLOUDINARY_CREDENTIALS)
+
+if USE_CLOUDINARY:
+    if not HAS_CLOUDINARY_CREDENTIALS:
+        from django.core.exceptions import ImproperlyConfigured
+
+        raise ImproperlyConfigured(
+            'USE_CLOUDINARY=True requires CLOUDINARY_URL or '
+            'CLOUDINARY_CLOUD_NAME + CLOUDINARY_API_KEY + CLOUDINARY_API_SECRET.'
+        )
+
+    import cloudinary
+
+    if CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET:
+        cloudinary.config(
+            cloud_name=CLOUDINARY_CLOUD_NAME,
+            api_key=CLOUDINARY_API_KEY,
+            api_secret=CLOUDINARY_API_SECRET,
+            secure=True,
+        )
+    else:
+        cloudinary.config(secure=True)
+
+STORAGES = {
+    'default': {
+        'BACKEND': (
+            'apps.core.storage.CloudinaryMediaStorage'
+            if USE_CLOUDINARY
+            else 'django.core.files.storage.FileSystemStorage'
+        ),
+    },
+    'staticfiles': {
+        'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+    },
+}
+
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
