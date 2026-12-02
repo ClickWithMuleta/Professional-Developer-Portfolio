@@ -41,7 +41,7 @@ test('normalizeProfile applies safe defaults for missing fields', () => {
   assert.strictEqual(result.fullName, 'Muleta Sisay');
   assert.strictEqual(result.title, 'Software Developer');
   assert.strictEqual(result.email, 'clickwithmuleta@gmail.com');
-  assert.strictEqual(result.resumeUrl, '/resume.pdf');
+  assert.strictEqual(result.resumeUrl, '/My_Resume.pdf');
   assert.strictEqual(result.avatarUrl, null);
 });
 

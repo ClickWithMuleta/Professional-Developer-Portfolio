@@ -26,7 +26,7 @@ const BASELINE_PROFILE = {
   githubUrl: 'https://github.com/ClickWithMuleta',
   linkedinUrl: 'https://linkedin.com/in/muleta-sisay',
   location: 'Addis Ababa, Ethiopia',
-  resumeUrl: '/resume.pdf',
+  resumeUrl: '/My_Resume.pdf',
   availabilityStatus: 'Available for opportunities',
 };
 

@@ -6,8 +6,9 @@ set -o errexit
 pip install --upgrade pip
 pip install -r requirements.txt
 
-# Collect static files with WhiteNoise compression
+# Collect static files with WhiteNoise manifest compression
 python manage.py collectstatic --no-input
 
-# Apply database migrations on PostgreSQL
-python manage.py migrate
+# Verify no un-generated model migrations exist, then apply migrations to PostgreSQL
+python manage.py makemigrations --check --dry-run
+python manage.py migrate --no-input

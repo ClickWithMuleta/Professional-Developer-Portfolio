@@ -127,13 +127,18 @@ export const ContactSection = () => {
 
     try {
       // Connect to centralized Axios client targeting POST /api/v1/contact/
-      await apiClient.post('/contact/', {
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        subject: formData.subject.trim(),
-        message: formData.message.trim(),
-        website_url_hp: formData.website_url_hp || '',
-      });
+      // Allow up to 45s timeout to accommodate free-tier Render cold starts
+      await apiClient.post(
+        '/contact/',
+        {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+          website_url_hp: formData.website_url_hp || '',
+        },
+        { timeout: 45000 }
+      );
 
       setSubmitStatus('success');
       setFormData({

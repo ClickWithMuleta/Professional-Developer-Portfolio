@@ -2,14 +2,25 @@ import axios from 'axios';
 
 /**
  * Resolve API Base URL.
- * Automatically aligns with the current window hostname in local development
- * (i.e. 'localhost' vs '127.0.0.1') to avoid Windows IPv4/IPv6 loopback mismatches.
+ * - Uses VITE_API_BASE_URL from environment.
+ * - In local development, aligns 'localhost' vs '127.0.0.1' to avoid Windows loopback mismatches.
+ * - In production builds, never falls back to http://localhost:8000 (avoids mixed-content / PNA prompts).
  */
 export const getBaseUrl = () => {
-  const envUrl =
+  const isProd = typeof import.meta !== 'undefined' && Boolean(import.meta.env?.PROD);
+  const configuredUrl =
     (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL) ||
     (typeof process !== 'undefined' && process.env?.VITE_API_BASE_URL) ||
-    'http://localhost:8000/api/v1';
+    '';
+
+  if (!configuredUrl) {
+    if (isProd) {
+      return '';
+    }
+    return 'http://localhost:8000/api/v1';
+  }
+
+  const envUrl = configuredUrl.replace(/\/+$/, '');
 
   if (typeof window !== 'undefined' && window.location) {
     const { hostname } = window.location;
@@ -25,17 +36,26 @@ export const getBaseUrl = () => {
 
 export const apiClient = axios.create({
   baseURL: getBaseUrl(),
-  timeout: 8000,
+  timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
   },
 });
 
-// Request Interceptor: Ensure dynamic baseURL alignment per request
+// Request Interceptor: Ensure dynamic baseURL alignment & guard missing production API URL
 apiClient.interceptors.request.use(
   (config) => {
-    config.baseURL = getBaseUrl();
+    const resolvedBaseUrl = getBaseUrl();
+    if (!resolvedBaseUrl) {
+      return Promise.reject({
+        message: 'API base URL is not configured for this production build.',
+        status: 503,
+        details: null,
+        code: 'API_NOT_CONFIGURED',
+      });
+    }
+    config.baseURL = resolvedBaseUrl;
     return config;
   },
   (error) => Promise.reject(error)
@@ -51,6 +71,10 @@ apiClient.interceptors.response.use(
     return response.data;
   },
   (error) => {
+    if (error?.code === 'API_NOT_CONFIGURED') {
+      return Promise.reject(error);
+    }
+
     let normalizedError = {
       message: 'An unexpected error occurred while connecting to the server.',
       status: error.response?.status || 500,

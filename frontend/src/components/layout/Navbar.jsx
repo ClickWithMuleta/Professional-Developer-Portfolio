@@ -186,7 +186,7 @@ export const Navbar = () => {
 
             {/* Resume Download Button */}
             <a
-              href={profile.resumeUrl || '/resume.pdf'}
+              href={profile.resumeUrl || '/My_Resume.pdf'}
               download="Muleta_Sisay_Resume.pdf"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stroke-muted bg-surface-2 hover:bg-surface-3 text-xs font-medium whitespace-nowrap text-text-primary hover:border-stroke-active transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               aria-label="Download Muleta Sisay CV Resume"
@@ -282,7 +282,7 @@ export const Navbar = () => {
                 <div className="pt-4 mt-3 border-t border-stroke-muted flex flex-col gap-3">
                   <div className="grid grid-cols-2 gap-2">
                     <a
-                      href={profile.resumeUrl || '/resume.pdf'}
+                      href={profile.resumeUrl || '/My_Resume.pdf'}
                       download="Muleta_Sisay_Resume.pdf"
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-stroke-muted bg-surface-2 hover:bg-surface-3 text-xs font-medium text-text-primary text-center"
                     >

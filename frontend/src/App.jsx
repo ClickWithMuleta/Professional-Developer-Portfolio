@@ -42,6 +42,8 @@ export const App = () => {
           <MainLayout>
             <Routes>
               <Route path="/" element={<PortfolioMainView />} />
+              {/* SPA Fallback: catch all unknown client paths and render portfolio */}
+              <Route path="*" element={<PortfolioMainView />} />
             </Routes>
           </MainLayout>
         </Router>

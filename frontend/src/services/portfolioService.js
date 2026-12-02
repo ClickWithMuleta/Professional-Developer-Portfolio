@@ -71,7 +71,7 @@ export const normalizeProfile = (data) => {
     githubUrl: data.github_url || 'https://github.com/ClickWithMuleta',
     linkedinUrl: data.linkedin_url || 'https://linkedin.com/in/muleta-sisay',
     location: data.location || 'Addis Ababa, Ethiopia',
-    resumeUrl: data.resume_url || '/resume.pdf',
+    resumeUrl: data.resume_url || '/My_Resume.pdf',
     availabilityStatus: data.availability_status || 'Available for opportunities',
   };
 };
