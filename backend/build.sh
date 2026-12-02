@@ -12,3 +12,4 @@ python manage.py collectstatic --no-input
 # Verify no un-generated model migrations exist, then apply migrations to PostgreSQL
 python manage.py makemigrations --check --dry-run
 python manage.py migrate --no-input
+python manage.py create_admin
