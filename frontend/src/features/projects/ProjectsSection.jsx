@@ -54,46 +54,6 @@ export const ProjectsSection = () => {
           </a>
         </div>
 
-        {/* Interactive Category Filter Tabs */}
-        <div className="mb-10 overflow-x-auto pb-2 scrollbar-none">
-          <div className="flex items-center gap-1.5 min-w-max bg-surface-1/90 border border-stroke-muted p-1.5 rounded-xl shadow-ambient">
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat.id;
-
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`relative flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg transition-all duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                    isActive
-                      ? 'text-text-primary'
-                      : 'text-text-secondary hover:text-text-primary hover:bg-surface-2'
-                  }`}
-                  aria-pressed={isActive}
-                >
-                  {/* Sliding animated indicator pill */}
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeProjectTab"
-                      className="absolute inset-0 bg-surface-3 rounded-lg border border-stroke-active -z-10 shadow-sm"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span>{cat.label}</span>
-                  <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                      isActive
-                        ? 'bg-accent/15 text-accent-electric font-semibold'
-                        : 'bg-surface-2 text-text-muted'
-                    }`}
-                  >
-                    
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
 
         {/* Dynamic Responsive Projects Grid */}
         {filteredProjects.length === 0 ? (
