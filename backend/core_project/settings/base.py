@@ -33,6 +33,7 @@ DJANGO_APPS = [
 THIRD_PARTY_APPS = [
     'rest_framework',
     'corsheaders',
+    'anymail',
 ]
 
 LOCAL_APPS = [
@@ -184,6 +185,13 @@ CONTACT_NOTIFICATION_EMAIL = env(
     'CONTACT_NOTIFICATION_EMAIL',
     default=env('NOTIFICATION_RECIPIENT_EMAIL', default=''),
 )
+
+# Optional Resend API key for HTTP-based transactional email via Anymail
+RESEND_API_KEY = env('RESEND_API_KEY', default='').strip()
+if RESEND_API_KEY:
+    ANYMAIL = {
+        'RESEND_API_KEY': RESEND_API_KEY,
+    }
 
 # Hard cap on request body size (default Django is 2.5 MB; we set 50 KB for the contact form)
 # This is enforced globally here; individual parsers also enforce field-level max_length.

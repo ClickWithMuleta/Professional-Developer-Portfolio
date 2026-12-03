@@ -17,3 +17,6 @@ gunicorn>=23.0.0
 # Image Processing & Persistent Media Storage (Cloudinary CDN)
 Pillow>=10.0.0
 cloudinary>=1.41.0
+
+# Transactional Email over HTTP (Resend via Anymail)
+django-anymail[resend]>=12.0

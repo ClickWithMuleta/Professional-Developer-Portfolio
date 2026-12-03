@@ -436,3 +436,66 @@ class EmailServiceUnitTests(TestCase):
         if mail.outbox:
             self.assertNotIn('\r', mail.outbox[0].subject)
             self.assertNotIn('\n', mail.outbox[0].subject)
+
+
+class ProductionEmailBackendSelectionTests(TestCase):
+    """Verify Resend (Anymail HTTP) vs SMTP fallback configuration in production.py."""
+
+    BASE_PROD_ENV = {
+        'SECRET_KEY': 'prod-verified-secret-key-at-least-fifty-chars-long-9876543210',
+        'ALLOWED_HOSTS': 'muleta-portfolio-api.onrender.com',
+        'CORS_ALLOWED_ORIGINS': 'https://muleta-portfolio.pages.dev',
+        'DATABASE_URL': 'postgresql://user:pass@localhost:5432/neondb?sslmode=require',
+    }
+
+    def test_uses_anymail_resend_when_resend_api_key_is_set(self):
+        import importlib
+        import os
+
+        env_vars = {
+            **self.BASE_PROD_ENV,
+            'RESEND_API_KEY': 're_test_123456789',
+        }
+        with patch.dict(os.environ, env_vars, clear=False):
+            os.environ.pop('DEFAULT_FROM_EMAIL', None)
+            import core_project.settings.production as prod_settings
+            importlib.reload(prod_settings)
+            self.assertEqual(prod_settings.EMAIL_BACKEND, 'anymail.backends.resend.EmailBackend')
+            self.assertEqual(prod_settings.ANYMAIL['RESEND_API_KEY'], 're_test_123456789')
+            self.assertEqual(
+                prod_settings.DEFAULT_FROM_EMAIL,
+                'Muleta Sisay Portfolio <onboarding@resend.dev>',
+            )
+
+    def test_falls_back_to_smtp_when_resend_api_key_is_unset(self):
+        import importlib
+        import os
+
+        with patch.dict(os.environ, self.BASE_PROD_ENV, clear=False):
+            os.environ.pop('RESEND_API_KEY', None)
+            os.environ.pop('EMAIL_BACKEND', None)
+            import core_project.settings.production as prod_settings
+            importlib.reload(prod_settings)
+            self.assertEqual(prod_settings.EMAIL_BACKEND, 'django.core.mail.backends.smtp.EmailBackend')
+
+    @override_settings(
+        CONTACT_NOTIFICATION_EMAIL='clickwithmuleta@gmail.com',
+        DEFAULT_FROM_EMAIL='Muleta Sisay Portfolio <onboarding@resend.dev>',
+        EMAIL_BACKEND='anymail.backends.resend.EmailBackend',
+        ANYMAIL={'RESEND_API_KEY': 're_test_123456789'},
+    )
+    @patch('anymail.backends.resend.EmailBackend.post_to_esp')
+    def test_send_contact_notification_dispatches_via_resend_backend(self, mock_post):
+        mock_response = mock_post.return_value
+        mock_response.status_code = 200
+        mock_response.json.return_value = {'id': 'email_12345'}
+
+        msg = ContactMessage.objects.create(
+            sender_name='Recruiter',
+            sender_email='recruiter@company.com',
+            subject='Backend Engineer Opportunity',
+            message_body='Hello Muleta, reaching out regarding a backend role.',
+        )
+        result = send_contact_notification(msg)
+        self.assertTrue(result)
+        mock_post.assert_called_once()

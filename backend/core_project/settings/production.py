@@ -119,9 +119,22 @@ LOGGING['loggers']['apps']['level'] = env('APP_LOG_LEVEL', default='INFO')
 LOGGING['loggers']['django']['level'] = env('DJANGO_LOG_LEVEL', default='INFO')
 
 # ---------------------------------------------------------------------------
-# Email — Production SMTP
+# Email — Resend HTTP API (via Anymail) with SMTP Fallback
 # ---------------------------------------------------------------------------
-EMAIL_BACKEND = env(
-    'EMAIL_BACKEND',
-    default='django.core.mail.backends.smtp.EmailBackend',
-)
+# Render free web services restrict outbound SMTP; when RESEND_API_KEY is set,
+# Anymail sends notifications over HTTPS using Resend's REST API.
+# Otherwise, Django falls back to standard SMTP configuration.
+RESEND_API_KEY = env('RESEND_API_KEY', default='').strip()
+
+if RESEND_API_KEY:
+    EMAIL_BACKEND = 'anymail.backends.resend.EmailBackend'
+    ANYMAIL = {
+        'RESEND_API_KEY': RESEND_API_KEY,
+    }
+    if not env('DEFAULT_FROM_EMAIL', default='').strip():
+        DEFAULT_FROM_EMAIL = 'Muleta Sisay Portfolio <onboarding@resend.dev>'
+else:
+    EMAIL_BACKEND = env(
+        'EMAIL_BACKEND',
+        default='django.core.mail.backends.smtp.EmailBackend',
+    )

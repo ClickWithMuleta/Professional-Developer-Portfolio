@@ -44,5 +44,8 @@ else:
         }
     }
 
-# Development email output directly to terminal console
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# Development email output directly to terminal console (unless overridden in .env)
+EMAIL_BACKEND = env(
+    'EMAIL_BACKEND',
+    default='django.core.mail.backends.console.EmailBackend',
+)
