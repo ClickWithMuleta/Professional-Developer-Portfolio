@@ -14,5 +14,9 @@ psycopg2-binary>=2.9.10
 whitenoise>=6.8.2
 gunicorn>=23.0.0
 
-# Image Processing (required for ImageField on Profile and Project models)
+# Image Processing & Persistent Media Storage (Cloudinary CDN)
 Pillow>=10.0.0
+cloudinary>=1.41.0
+
+# Transactional Email over HTTP (Resend via Anymail)
+django-anymail[resend]>=12.0

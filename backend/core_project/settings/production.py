@@ -69,15 +69,18 @@ if DATABASES['default'].get('ENGINE', '').endswith('postgresql'):
     db_options.setdefault('connect_timeout', 10)
 
 # ---------------------------------------------------------------------------
-# Static & Media Files Storage (Django 5.1 STORAGES + WhiteNoise)
+# Static & Media Files Storage (Django 5.1 STORAGES + WhiteNoise + Cloudinary)
 # ---------------------------------------------------------------------------
-# Note: Render Free web services use an ephemeral local filesystem.
 # Static files are bundled at build time via `collectstatic` + WhiteNoise.
-# Dynamic uploads in MEDIA_ROOT do not persist across Render restarts/redeploys
-# unless backed by external object storage (e.g., Cloudflare R2 / Cloudinary).
+# Dynamic uploads in MEDIA_ROOT persist on Cloudinary CDN when configured
+# (set CLOUDINARY_URL or CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET in Render).
 STORAGES = {
     'default': {
-        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+        'BACKEND': (
+            'apps.core.storage.CloudinaryMediaStorage'
+            if USE_CLOUDINARY
+            else 'django.core.files.storage.FileSystemStorage'
+        ),
     },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
@@ -116,9 +119,22 @@ LOGGING['loggers']['apps']['level'] = env('APP_LOG_LEVEL', default='INFO')
 LOGGING['loggers']['django']['level'] = env('DJANGO_LOG_LEVEL', default='INFO')
 
 # ---------------------------------------------------------------------------
-# Email — Production SMTP
+# Email — Resend HTTP API (via Anymail) with SMTP Fallback
 # ---------------------------------------------------------------------------
-EMAIL_BACKEND = env(
-    'EMAIL_BACKEND',
-    default='django.core.mail.backends.smtp.EmailBackend',
-)
+# Render free web services restrict outbound SMTP; when RESEND_API_KEY is set,
+# Anymail sends notifications over HTTPS using Resend's REST API.
+# Otherwise, Django falls back to standard SMTP configuration.
+RESEND_API_KEY = env('RESEND_API_KEY', default='').strip()
+
+if RESEND_API_KEY:
+    EMAIL_BACKEND = 'anymail.backends.resend.EmailBackend'
+    ANYMAIL = {
+        'RESEND_API_KEY': RESEND_API_KEY,
+    }
+    if not env('DEFAULT_FROM_EMAIL', default='').strip():
+        DEFAULT_FROM_EMAIL = 'Muleta Sisay Portfolio <onboarding@resend.dev>'
+else:
+    EMAIL_BACKEND = env(
+        'EMAIL_BACKEND',
+        default='django.core.mail.backends.smtp.EmailBackend',
+    )
