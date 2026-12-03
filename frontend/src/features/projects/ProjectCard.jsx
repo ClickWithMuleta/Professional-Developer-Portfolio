@@ -39,6 +39,15 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
             )}
           </div>
 
+            {/* Alternative: In-flow on mobile (<768px), top-centered overlay on desktop (>=768px) */}
+            {isFeatured && (
+              <div className="mb-2 md:mb-0 md:absolute md:top-3 md:left-1/2 md:-translate-x-1/2 md:z-10 flex justify-center w-full md:w-max">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-1/90 dark:bg-zinc-950/90 backdrop-blur-md border border-accent/40 dark:border-accent-electric/50 text-[11px] font-mono font-semibold text-accent-electric dark:text-white shadow-ambient">
+                  <Sparkles className="w-3 h-3 text-accent-electric dark:text-cyan-300" />
+                  <span>Featured Project</span>
+                </span>
+              </div>
+             )}
         </div>
 
         {/* Content Body */}
