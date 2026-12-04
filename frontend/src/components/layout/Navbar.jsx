@@ -6,6 +6,7 @@ import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { useProfile } from '../../hooks/usePortfolio';
 import IconButton from '../common/IconButton';
 import Button from '../common/Button';
+import { trackResumeDownload } from '../../services/analyticsService';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -188,6 +189,7 @@ export const Navbar = () => {
             <a
               href={profile.resumeUrl || '/My_Resume.pdf'}
               download="Muleta_Sisay_Resume.pdf"
+              onClick={() => trackResumeDownload('navbar')}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stroke-muted bg-surface-2 hover:bg-surface-3 text-xs font-medium whitespace-nowrap text-text-primary hover:border-stroke-active transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               aria-label="Download Muleta Sisay CV Resume"
             >
@@ -284,6 +286,7 @@ export const Navbar = () => {
                     <a
                       href={profile.resumeUrl || '/My_Resume.pdf'}
                       download="Muleta_Sisay_Resume.pdf"
+                      onClick={() => trackResumeDownload('mobile_nav')}
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-stroke-muted bg-surface-2 hover:bg-surface-3 text-xs font-medium text-text-primary text-center"
                     >
                       <FileDown className="w-4 h-4 text-accent-electric" />

@@ -9,8 +9,11 @@ import SkillsSection from './features/skills/SkillsSection';
 import ProjectsSection from './features/projects/ProjectsSection';
 import ExperienceTimeline from './features/experience/ExperienceTimeline';
 import ContactSection from './features/contact/ContactSection';
+import { useSectionAnalytics } from './hooks/useSectionAnalytics';
 
 const PortfolioMainView = () => {
+  useSectionAnalytics();
+
   return (
     <>
       {/* 1. Production Hero Section */}
