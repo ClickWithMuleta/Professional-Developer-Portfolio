@@ -4,6 +4,7 @@ import Badge from '../../components/common/Badge';
 import Button from '../../components/common/Button';
 import IconButton from '../../components/common/IconButton';
 import ProjectMockup from './ProjectMockup';
+import { trackProjectClick } from '../../services/analyticsService';
 
 export const ProjectCard = ({ project, isFeatured = false }) => {
   return (
@@ -121,6 +122,13 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackProjectClick({
+                  slug: project.slug || project.id,
+                  title: project.title,
+                  action: 'github',
+                })
+              }
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-stroke-muted bg-surface-1 hover:bg-surface-3 text-xs font-medium text-text-primary hover:border-stroke-active transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               aria-label={`View ${project.title} GitHub Repository`}
             >
@@ -136,6 +144,13 @@ export const ProjectCard = ({ project, isFeatured = false }) => {
             href={project.liveDemoUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackProjectClick({
+                slug: project.slug || project.id,
+                title: project.title,
+                action: 'demo',
+              })
+            }
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-electric text-canvas font-semibold text-xs transition-all shadow-ambient hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             aria-label={`Open Live Demo for ${project.title}`}
           >

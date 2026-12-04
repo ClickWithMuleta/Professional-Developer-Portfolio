@@ -21,6 +21,7 @@ import IconButton from '../../components/common/IconButton';
 import Badge from '../../components/common/Badge';
 import { apiClient } from '../../services/apiClient';
 import { useProfile } from '../../hooks/usePortfolio';
+import { trackContactConversion } from '../../services/analyticsService';
 
 export const ContactSection = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -141,6 +142,7 @@ export const ContactSection = () => {
       );
 
       setSubmitStatus('success');
+      trackContactConversion();
       setFormData({
         name: '',
         email: '',

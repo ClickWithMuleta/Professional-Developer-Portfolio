@@ -18,6 +18,7 @@ import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
 import IconButton from '../../components/common/IconButton';
 import { useProfile } from '../../hooks/usePortfolio';
+import { trackResumeDownload } from '../../services/analyticsService';
 
 export const HeroSection = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -147,6 +148,7 @@ export const HeroSection = () => {
               <a
                 href={profile.resumeUrl || '/My_Resume.pdf'}
                 download="Muleta_Sisay_Resume.pdf"
+                onClick={() => trackResumeDownload('hero')}
                 className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg border border-stroke-muted bg-surface-2 hover:bg-surface-3 text-text-primary hover:border-stroke-active text-base font-medium transition-all w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <FileDown className="w-4 h-4 text-accent-electric" />
