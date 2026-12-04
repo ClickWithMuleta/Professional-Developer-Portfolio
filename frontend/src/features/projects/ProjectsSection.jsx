@@ -37,7 +37,7 @@ export const ProjectsSection = () => {
               Engineering solutions for real-world challenges
             </h2>
             <p className="text-text-secondary text-sm sm:text-base leading-relaxed">
-              Selected projects spanning financial intelligence, digital healthcare, and enterprise systems built with a focus on practical utility, robust architecture and meaningful impact.
+              Selected projects spanning financial intelligence, digital healthcare and enterprise systems built with a focus on practical utility, robust architecture and meaningful impact.
             </p>
           </div>
 
