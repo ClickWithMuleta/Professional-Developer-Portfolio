@@ -244,6 +244,10 @@ export const HeroSection = () => {
                   <span className="text-emerald-400">"BSc in Computer Science"</span>
                 </div>
                 <div className="pl-4">
+                  <span className="text-text-primary">company</span> ={' '}
+                  <span className="text-emerald-400">"INSA"</span>
+                </div>
+                <div className="pl-4">
                   <span className="text-text-primary">experience</span> ={' '}
                   <span className="text-amber-300">2.0</span>{' '}
                   <span className="text-text-muted"> Years in production</span>
