@@ -1,4 +1,4 @@
-# Muleta Sisay|Full-Stack Developer Portfolio
+# Muleta Sisay | Full-Stack Developer Portfolio
 
 [![React](https://img.shields.io/badge/React-18.3-10b981?style=flat-square&logo=react)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-6.4-646cff?style=flat-square&logo=vite)](https://vitejs.dev/)
